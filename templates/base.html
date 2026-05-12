@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный дневник</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <header>
+        <h1>Личный дневник</h1>
+        <nav>
+            <a href="{{ url_for('index') }}">Главная</a>
+            <a href="{{ url_for('add_entry') }}">Новая запись</a>
+        </nav>
+        <form action="/search" method="GET" class="search-form">
+            <input type="text" name="q" placeholder="Поиск записей..." required>
+            <button type="submit">Поиск</button>
+        </form>
+    </header>
+    
+    <main class="container">
+        {% block content %}{% endblock %}
+    </main>
+    
+    <footer>
+        <p>© 2026 Личный дневник | Автор: Клочков Э.Д.</p>
+    </footer>
+</body>
+</html>
